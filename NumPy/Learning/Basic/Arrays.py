@@ -2,7 +2,7 @@ import numpy as np
  
 
 zeros=np.zeros((3,5))
-print("printing zeos matixes:: \n",zeros)
+print("printing zeros matixes:: \n",zeros)
 
 ones=np.ones((3,5))
 print("printing ones matixes:: \n",ones)
@@ -36,7 +36,9 @@ print("=" * 60)
 # Seed ensures that the random numbers generated are the same
 # every time the program runs.
 np.random.seed(42)
-
+# print fix ten same digit 
+arr=np.random.randint(1,100,10);
+print(arr);
 print("\n1. Random Seed")
 print("Seed Value = 42")
 

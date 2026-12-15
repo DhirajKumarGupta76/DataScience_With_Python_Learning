@@ -1,16 +1,29 @@
+
 # ==========================================================
-#            FILE READING IN PYTHON - COMPLETE GUIDE
+# PYTHON FILE HANDLING - COMPLETE READ OPERATIONS
 # ==========================================================
+
+# File path
+path = r"D:\B Tech\DS With Python\PYTHON\Learning\FileHandling\student.txt"
+
 
 # ----------------------------------------------------------
-# 1. OPEN A FILE
+# 1. OPEN AND READ FILE
 # ----------------------------------------------------------
 
-print("1. OPENING A FILE")
+print("1. OPEN AND READ FILE")
 
-file = open("student.txt", "r")
-print("File Opened Successfully")
-file.close()
+try:
+    file = open(path, "r")
+
+    print(file.read())
+
+    file.close()
+
+    print("File closed successfully.")
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -21,13 +34,15 @@ print("\n------------------------------------------")
 
 print("2. READ ENTIRE FILE")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-content = file.read()
+        content = file.read()
 
-print(content)
+        print(content)
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -38,11 +53,13 @@ print("\n------------------------------------------")
 
 print("3. READ FIRST 10 CHARACTERS")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-print(file.read(10))
+        print(file.read(10))
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -53,11 +70,13 @@ print("\n------------------------------------------")
 
 print("4. READ ONE LINE")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-print(file.readline())
+        print(file.readline(), end="")
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -68,12 +87,14 @@ print("\n------------------------------------------")
 
 print("5. READ TWO LINES")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-print(file.readline(), end="")
-print(file.readline(), end="")
+        print(file.readline(), end="")
+        print(file.readline(), end="")
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -84,13 +105,15 @@ print("\n------------------------------------------")
 
 print("6. READLINES()")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-lines = file.readlines()
+        lines = file.readlines()
 
-print(lines)
+        print(lines)
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -99,14 +122,16 @@ print("\n------------------------------------------")
 # 7. READ USING FOR LOOP
 # ----------------------------------------------------------
 
-print("7. FOR LOOP")
+print("7. READ USING FOR LOOP")
 
-file = open("student.txt", "r")
+try:
+    with open(path, "r") as file:
 
-for line in file:
-    print(line, end="")
+        for line in file:
+            print(line, end="")
 
-file.close()
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -117,8 +142,15 @@ print("\n------------------------------------------")
 
 print("8. WITH OPEN")
 
-with open("student.txt", "r") as file:
-    print(file.read())
+try:
+    with open(path, "r") as file:
+
+        print(file.read())
+
+    print("File automatically closed:", file.closed)
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -129,18 +161,22 @@ print("\n------------------------------------------")
 
 print("9. CHARACTER BY CHARACTER")
 
-with open("student.txt", "r") as file:
+try:
+    with open(path, "r") as file:
 
-    while True:
+        while True:
 
-        ch = file.read(1)
+            ch = file.read(1)
 
-        if ch == "":
-            break
+            if ch == "":
+                break
 
-        print(ch, end=" ")
+            print(ch, end=" ")
 
-print()
+    print()
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -149,48 +185,60 @@ print("\n------------------------------------------")
 # 10. READ LINE BY LINE USING WHILE
 # ----------------------------------------------------------
 
-print("10. LINE BY LINE")
+print("10. READ LINE BY LINE")
 
-with open("student.txt", "r") as file:
+try:
+    with open(path, "r") as file:
 
-    while True:
+        while True:
 
-        line = file.readline()
+            line = file.readline()
 
-        if line == "":
-            break
+            if line == "":
+                break
 
-        print(line, end="")
+            print(line, end="")
 
-print("\n------------------------------------------")
-
-
-# ----------------------------------------------------------
-# 11. FILE POINTER (tell)
-# ----------------------------------------------------------
-
-print("11. FILE POINTER")
-
-with open("student.txt", "r") as file:
-
-    print(file.read(5))
-
-    print("Pointer Position:", file.tell())
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
 
 # ----------------------------------------------------------
-# 12. MOVE POINTER (seek)
+# 11. FILE POINTER (TELL)
 # ----------------------------------------------------------
 
-print("12. SEEK")
+print("11. FILE POINTER - TELL()")
 
-with open("student.txt", "r") as file:
+try:
+    with open(path, "r") as file:
 
-    file.seek(6)
+        print("Content:", file.read(5))
 
-    print(file.read())
+        print("Pointer Position:", file.tell())
+
+except FileNotFoundError:
+    print("File not found!")
+
+print("\n------------------------------------------")
+
+
+# ----------------------------------------------------------
+# 12. MOVE FILE POINTER (SEEK)
+# ----------------------------------------------------------
+
+print("12. SEEK()")
+
+try:
+    with open(path, "r") as file:
+
+        file.seek(0)
+
+        print(file.read())
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -201,15 +249,19 @@ print("\n------------------------------------------")
 
 print("13. FILE INFORMATION")
 
-with open("student.txt", "r") as file:
+try:
+    with open(path, "r") as file:
 
-    print("File Name :", file.name)
-    print("Mode      :", file.mode)
-    print("Readable  :", file.readable())
-    print("Writable  :", file.writable())
-    print("Closed    :", file.closed)
+        print("File Name :", file.name)
+        print("Mode      :", file.mode)
+        print("Readable  :", file.readable())
+        print("Writable  :", file.writable())
+        print("Closed    :", file.closed)
 
-print("After Closing :", file.closed)
+    print("After Closing:", file.closed)
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
@@ -221,14 +273,18 @@ print("\n------------------------------------------")
 print("14. FILE NOT FOUND")
 
 try:
-
     with open("abc.txt", "r") as file:
 
         print(file.read())
 
 except FileNotFoundError:
-
     print("File does not exist.")
+
+except PermissionError:
+    print("Permission denied.")
+
+except OSError as error:
+    print("File error:", error)
 
 print("\n------------------------------------------")
 
@@ -237,10 +293,9 @@ print("\n------------------------------------------")
 # 15. READ BINARY FILE
 # ----------------------------------------------------------
 
-print("15. BINARY FILE")
+print("15. READ BINARY FILE")
 
 try:
-
     with open("image.jpg", "rb") as file:
 
         data = file.read(20)
@@ -248,8 +303,10 @@ try:
         print(data)
 
 except FileNotFoundError:
+    print("image.jpg not found.")
 
-    print("image.jpg not found")
+except OSError as error:
+    print("File error:", error)
 
 print("\n------------------------------------------")
 
@@ -258,53 +315,105 @@ print("\n------------------------------------------")
 # 16. READ CSV FILE
 # ----------------------------------------------------------
 
-print("16. CSV FILE")
+print("16. READ CSV FILE")
 
 try:
-
-    with open("marks.csv", "r") as file:
+    with open("marks.csv", "r", encoding="utf-8") as file:
 
         for line in file:
 
             print(line.strip())
 
 except FileNotFoundError:
-
-    print("marks.csv not found")
+    print("marks.csv not found.")
 
 print("\n------------------------------------------")
 
 
 # ----------------------------------------------------------
-# 17. POINTER EXAMPLE
+# 17. POINTER MOVEMENT
 # ----------------------------------------------------------
 
 print("17. POINTER MOVEMENT")
 
-with open("student.txt", "r") as file:
+try:
+    with open(path, "r") as file:
 
-    print(file.read(5))
+        print("First 5 characters:", file.read(5))
 
-    print("Pointer =", file.tell())
+        print("Pointer:", file.tell())
 
-    print(file.read(5))
+        print("Next 5 characters:", file.read(5))
 
-    print("Pointer =", file.tell())
+        print("Pointer:", file.tell())
 
-    file.seek(0)
+        file.seek(0)
 
-    print("After seek()")
+        print("After seek(0):")
 
-    print(file.read(5))
+        print(file.read(5))
+
+except FileNotFoundError:
+    print("File not found!")
 
 print("\n------------------------------------------")
 
 
 # ----------------------------------------------------------
-# 18. SUMMARY OF METHODS
+# 18. ADDITIONAL READING METHODS
 # ----------------------------------------------------------
 
-print("18. COMMON METHODS")
+print("18. ADDITIONAL READING METHODS")
+
+try:
+    with open(path, "r") as file:
+
+        print("read(0):", repr(file.read(0)))
+
+        file.seek(0)
+
+        print("readline(3):", repr(file.readline(3)))
+
+        file.seek(0)
+
+        line = file.readline()
+
+        print("strip():", repr(line.strip()))
+
+        print("rstrip():", repr(line.rstrip()))
+
+except FileNotFoundError:
+    print("File not found!")
+
+print("\n------------------------------------------")
+
+
+# ----------------------------------------------------------
+# 19. FILE CLOSED CHECK
+# ----------------------------------------------------------
+
+print("19. FILE CLOSED CHECK")
+
+try:
+    file = open(path, "r")
+
+    print("Before closing:", file.closed)
+
+    file.close()
+
+    print("After closing:", file.closed)
+
+except FileNotFoundError:
+    print("File not found!")
+
+print("\n------------------------------------------")
+
+
+# ----------------------------------------------------------
+# 20. SUMMARY OF FILE HANDLING METHODS
+# ----------------------------------------------------------
+
+print("20. COMMON FILE METHODS")
 
 print("""
 open(filename, mode)

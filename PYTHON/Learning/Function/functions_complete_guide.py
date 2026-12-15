@@ -13,6 +13,7 @@ def greet():
 
 greet()
 
+
 # -----------------------------
 # 2. Parameters & Arguments
 # -----------------------------
@@ -27,11 +28,13 @@ intro("Alice")
 intro(age=20, name="Bob")
 
 # *args
+# *args allows us to pass multiple positional arguments to a function.
 def total(*nums):
     return sum(nums)
 print(total(1,2,3,4))
 
 # **kwargs
+# **kwargs allows us to pass multiple keyword arguments to a function.
 def profile(**data):
     for k,v in data.items():
         print(k, v)
