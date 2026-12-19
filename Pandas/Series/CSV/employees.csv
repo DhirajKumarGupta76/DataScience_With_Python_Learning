@@ -1,0 +1,11 @@
+employee_id,name,department,job_title,salary,joining_date,student_id
+201,Neha,Engineering,Developer,58000,2022-06-15,101
+202,Arjun,Sales,Sales Executive,42000,2021-03-10,102
+203,Priya,HR,HR Associate,39000,2023-01-20,103
+204,Rahul,Engineering,Data Analyst,65000,2020-11-02,104
+205,Simran,Marketing,Marketing Executive,45000,2022-09-12,105
+206,Karan,Engineering,Backend Developer,72000,2019-04-08,106
+207,Pooja,Finance,Accountant,51000,2021-07-19,107
+208,Aditya,Sales,Sales Manager,78000,2018-02-26,108
+209,Ira,Marketing,Content Strategist,48000,2023-05-01,109
+210,Dev,Finance,Financial Analyst,61000,2020-08-17,110

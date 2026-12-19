@@ -1,0 +1,13 @@
+order_id,order_date,customer_id,product,category,quantity,unit_price,city
+5001,2026-01-05,301,Laptop,Electronics,1,55000,Bhopal
+5002,2026-01-06,302,Mouse,Accessories,2,650,Indore
+5003,2026-01-08,303,Keyboard,Accessories,1,1200,Bhopal
+5004,2026-01-10,301,Monitor,Electronics,2,11000,Jabalpur
+5005,2026-01-12,304,Headphones,Accessories,3,1800,Indore
+5006,2026-01-15,305,Phone,Electronics,1,32000,Gwalior
+5007,2026-01-18,302,USB Drive,Storage,4,500,Bhopal
+5008,2026-01-21,306,Tablet,Electronics,1,24000,Ujjain
+5009,2026-01-23,303,Mouse,Accessories,2,650,Sagar
+5010,2026-01-25,304,External SSD,Storage,1,6500,Indore
+5011,2026-02-02,307,Laptop,Electronics,1,58000,Bhopal
+5012,2026-02-04,305,Keyboard,Accessories,2,1200,Rewa
